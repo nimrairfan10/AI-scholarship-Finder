@@ -1,6 +1,7 @@
 # AI-scholarship-Finder
  🎓 Global Scholar: AI Scholarship Finder
- Live app: https://globalscholar-finder.streamlit.app
+ 
+Live app: https://globalscholar-finder.streamlit.app
 
 A beginner-built Python and AI tool that helps students find scholarships based on their academic profile, eligibility requirements, and funding needs.
 📌 About the Project
