@@ -1,120 +1,110 @@
-# AI-scholarship-Finder
- 🎓 Global Scholar: AI Scholarship Finder
- 
-Live app: https://globalscholar-finder.streamlit.app
+# 🎓 GlobalScholar: AI Scholarship Finder
 
-A beginner-built Python and AI tool that helps students find scholarships based on their academic profile, eligibility requirements, and funding needs.
-📌 About the Project
+🔗 **Live app:** https://globalscholar-finder.streamlit.app
 
-I am building this project while learning Python, AI, data handling, and automation.
+A beginner-built Python tool that helps students find scholarships that match their academic profile and funding needs, and explains why each one is a match.
 
-The goal is to create a tool where a student can enter information such as:
+## 📌 About the Project
 
-Academic percentage/grades
-Intended field of study
-Country preference
-English proficiency
-SAT/other test requirements
-Funding needs
+I am building this project while learning Python. Like many students, I found it hard to find scholarships I actually qualify for, so I decided to build a tool that does the checking for me.
 
-The application will then compare the student's profile with scholarship information and show relevant opportunities.
+I built the first version with help from an AI assistant, then worked through the code to understand it and continue improving it myself.
 
- Planned Technologies:
-Python — eligibility and matching logic
-Streamlit — web application
-CSV/JSON — scholarship data
-AI/LLM — explaining scholarship matches
-n8n — automation and data workflows
-Git & GitHub — version control and project development
- How It Will Work 🔎
+## ✅ What It Does Now
+
+A student enters:
+- Academic percentage
+- Degree level (Bachelor, Master or PhD)
+- Field of study
+- Funding needed
+- Preferred countries (optional)
+
+The app then:
+1. **Removes scholarships the student is not eligible for** (marks too low, wrong degree level, or wrong field).
+2. **Gives each remaining scholarship a score out of 100.**
+3. **Sorts them from best match to weakest**, with a clear explanation of the score.
+4. **Shows extra details** for each scholarship: English test, entry test, visa support, housing, stipend and insurance.
+
+## 📊 Matching System (100 points)
+
+| Check | Points |
+|---|---:|
+| Meets the minimum percentage | 30 |
+| Degree level matches | 20 |
+| Field matches (exact = 30, open to any field = 20) | 30 |
+| Funding matches what the student needs | 20 |
+| **Total** | **100** |
+
+80+ = Excellent Match, 60–79 = Good Match.
+
+The rules are transparent, so users can see exactly why a scholarship was recommended.
+
+## 🔎 How It Works
+
+```
 Student Profile
       ↓
 Eligibility Checks
       ↓
-Scholarship Database
-      ↓
 Matching & Scoring
       ↓
-AI Explanation
-      ↓
-Recommended Scholarships
+Ranked Scholarships with Explanations
+```
 
-🎯 Project Goals:
-Make scholarship searching easier for students.
-Practice writing Python logic from scratch.
-Build a real-world application while learning programming.
-Use verified scholarship information from official sources.
-Clearly explain why a scholarship matches a student's profile.
-📊 Planned Matching System
+## 🛠️ Technologies
 
-The application will consider factors such as:
+- **Python**: eligibility and matching logic
+- **pandas**: reading the scholarship data
+- **Streamlit**: web application
+- **CSV**: scholarship database
+- **Git & GitHub**: version control
 
-Academic eligibility
-Field of study
-Country eligibility
-English-language requirements
-Standardized-test requirements
-Tuition coverage
-Accommodation
-Living stipend
-Airfare
-Application deadline
+## 📁 Project Structure
 
-The matching system will use transparent rules so that users can understand why a scholarship was recommended.
+```
+app.py               Streamlit web app
+eligibility.py       Eligibility rules
+matcher.py           Scoring and ranking
+test_matcher.py      Tests the logic without the website
+Data/scholarships.csv  Scholarship database
+```
 
-🚧 Current Status
+## ▶️ How to Run It Locally
 
-Early development
+```
+py -m pip install -r requirements.txt
+py test_matcher.py
+py -m streamlit run app.py
+```
 
-This is my first major GitHub project. I am currently learning Python and building the project step by step.
+## 🚧 Current Status
 
-Completed
-Project idea and requirements
-Initial scholarship database design
-n8n workflow planning
-Python learning plan
-In Progress
-Python fundamentals
-Eligibility-checking functions
-Scholarship matching algorithm
-Scholarship database
-Streamlit interface
-Planned
-AI-assisted explanations
-n8n automation
-30–50 verified scholarship entries
-Testing with different student profiles
-Public demo
-📚 What I Am Learning
+**Completed**
+- Eligibility checks and 100-point matching algorithm
+- Streamlit web interface
+- Scholarship database with 16 scholarships from 10 countries
+- Public live demo
 
-Through this project I am practicing:
+**In Progress**
+- Verifying every scholarship against its official website
+- Learning Python fundamentals through CS50P
 
-Python variables and data types
-Conditional statements
-Lists and dictionaries
-Loops
-Functions
-CSV data
-Data filtering
-Algorithms and scoring
-APIs
-AI integration
-Automation
-Git and GitHub
-Streamlit
+**Planned**
+- AI-written explanations of why each scholarship matches
+- Filters for English test, entry test and deadline
+- 30–50 verified scholarships
+- n8n automation for keeping scholarship data up to date
+- Testing with different student profiles
 
-⚠️ Disclaimer:
+## 📚 What I Am Learning
 
-Scholarship requirements and deadlines can change. Scholarship information should always be verified on the official university or scholarship provider website before applying.
+Python (variables, conditions, loops, functions, lists and dictionaries), working with CSV data, filtering and scoring algorithms, Streamlit, and Git/GitHub.
 
-🚀 Future Improvements:
-Add more universities and scholarships
-Improve the matching algorithm
-Add more countries
-Automatically update scholarship deadlines
-Improve the user interface
-Allow students to save and compare scholarships
-Add more detailed explanations of eligibility
+Next: APIs, AI integration and automation.
 
-Status: 🚧 Work in Progress
-Built for learning and experimentation 
+## ⚠️ Disclaimer
+
+Scholarship requirements and deadlines change. Always check the official university or scholarship website before applying.
+
+---
+**Status:** 🚧 Work in progress, built for learning
