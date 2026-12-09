@@ -17,13 +17,13 @@ st.write("Enter your details and find scholarships you may qualify for.")
 # ---------- Load the scholarship data ----------
 @st.cache_data  # remembers the file so it isn't re-read on every click
 def load_data():
-    return pd.read_csv("data/scholarships.csv")
+    return pd.read_csv("Data/scholarships.csv")
 
 
 try:
     scholarships = load_data()
 except FileNotFoundError:
-    st.error("Could not find data/scholarships.csv — check the file is in the data folder.")
+    st.error("Could not find Data/scholarships.csv — check the file is in the Data folder.")
     st.stop()
 
 if (scholarships["verified"] == "no").any():

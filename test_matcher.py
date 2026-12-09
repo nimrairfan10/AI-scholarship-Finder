@@ -12,7 +12,7 @@ student = {
     "funding": "Fully Funded",
 }
 
-scholarships = pd.read_csv("data/scholarships.csv")
+scholarships = pd.read_csv("Data/scholarships.csv")
 results = find_matches(student, scholarships)
 
 print(f"Found {len(results)} matches:\n")
