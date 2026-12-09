@@ -33,7 +33,8 @@ if (scholarships["verified"] == "no").any():
 # ---------- The form ----------
 with st.form("student_form"):
     percentage = st.number_input("Your percentage", min_value=0, max_value=100, value=80)
-    degree = st.selectbox("Degree you want to study", ["Bachelor", "Master", "PhD"])
+    degree = st.selectbox("Degree you want to study", ["Bachelor"])
+    st.caption("Currently the database only includes Bachelor's scholarships. Master's and PhD are coming soon.")
     field = st.selectbox(
         "Your field", ["Computer Science", "Engineering", "Business", "Medicine", "Other"]
     )
