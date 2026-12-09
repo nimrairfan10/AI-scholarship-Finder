@@ -9,8 +9,8 @@ import streamlit as st
 from matcher import find_matches
 
 # ---------- Page title ----------
-st.set_page_config(page_title="AI Scholarship Finder", page_icon="🎓")
-st.title("🎓 AI Scholarship Finder")
+st.set_page_config(page_title="Global Scholar", page_icon="🎓")
+st.title("🎓 Global Scholar")
 st.write("Enter your details and find scholarships you may qualify for.")
 
 
